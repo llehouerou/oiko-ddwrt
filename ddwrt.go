@@ -216,10 +216,10 @@ func newRouter(env bridge.Env) (*router, config, error) {
 	}
 	u, err := url.Parse(c.URL)
 	switch {
-	case err == nil && u.User != nil: // never print it: it holds a password
+	case strings.Contains(c.URL, "@"): // not u.User: admin:1234/x@host parses as host admin, port 1234. Never print it: it holds a password
 		return nil, c, errors.New("ddwrt: url holds credentials: give them as username and passwordFile")
-	case err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "":
-		return nil, c, fmt.Errorf("ddwrt: url %q is no http:// or https:// URL, such as http://192.168.1.1", c.URL)
+	case err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "": // never print it: a malformed one may hold a password
+		return nil, c, errors.New("ddwrt: url is no http:// or https:// URL, such as http://192.168.1.1")
 	case c.Username == "":
 		return nil, c, errors.New("ddwrt: username is required")
 	}

@@ -2,4 +2,4 @@ module github.com/llehouerou/oiko-ddwrt
 
 go 1.27.1
 
-require github.com/llehouerou/oiko v0.10.2
+require github.com/llehouerou/oiko v0.15.0
